@@ -2,78 +2,143 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050b16">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03060d">
   <meta name="description" content="JARVIS CORE 8.0 — Advanced Intelligence System">
-  <title>JARVIS CORE 8.0 | Advanced Intelligence System</title>
+  <title>JARVIS CORE 8.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark">J</span>
-        <div>
-          <h1>JARVIS CORE <span>8.0</span></h1>
-          <p>ADVANCED INTELLIGENCE SYSTEM</p>
-        </div>
+<div class="scanline"></div>
+<main class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><span>J</span></div>
+      <div class="brand-copy"><h1>JARVIS CORE <b>8.0</b></h1><p>ADVANCED INTELLIGENCE SYSTEM</p></div>
+    </div>
+    <div class="top-status"><span class="status-dot"></span><span id="system-label">SYSTEM ONLINE</span><small>SECURE CORE</small></div>
+  </header>
+
+  <nav class="navigation" aria-label="Main navigation">
+    <button class="nav-button active" data-panel="intelligence">CORE</button>
+    <button class="nav-button" data-panel="memory">MEMORY</button>
+    <button class="nav-button" data-panel="internet">NETWORK</button>
+    <button class="nav-button" data-panel="satellite">SATELLITE</button>
+    <button class="nav-button" data-panel="controls">CONTROLS</button>
+    <button class="nav-button" data-panel="creator">CREATOR</button>
+  </nav>
+
+  <section class="hud" id="intelligence">
+    <div class="hud-topline"><span>PRIMARY INTERFACE / 01</span><span>31·12·2026 <i>●</i> LOCAL SESSION</span></div>
+    <div class="hero-grid">
+      <aside class="side-stack left-stack">
+        <section class="hud-card identity-card">
+          <div class="card-heading"><span class="tiny-orb"></span> CORE IDENTITY</div>
+          <div class="mini-emblem">J</div>
+          <strong>JARVIS <b>8.0</b></strong><small>ADVANCED AI ASSISTANT</small>
+          <div class="red-rule"></div><span class="micro-status">CREATOR AUTHENTICATED</span>
+        </section>
+        <section class="hud-card telemetry-card">
+          <div class="card-heading">SYSTEM TELEMETRY</div>
+          <div class="telemetry-line"><span>CORE</span><b class="online-text">ONLINE</b></div>
+          <div class="telemetry-line"><span>VOICE</span><b id="voice-mini">STANDBY</b></div>
+          <div class="telemetry-line"><span>AI GATEWAY</span><b class="pending-text">PENDING</b></div>
+          <div class="meter"><span></span></div>
+          <small>LOCAL INTERFACE STATUS</small>
+        </section>
+      </aside>
+
+      <div class="avatar-stage" aria-label="JARVIS futuristic armoured AI avatar">
+        <div class="stage-cross cross-a"></div><div class="stage-cross cross-b"></div>
+        <div class="orbit orbit-outer"><i></i><i></i><i></i></div>
+        <div class="orbit orbit-mid"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="avatar-aura"></div>
+        <svg class="armor-avatar" viewBox="0 0 420 520" role="img" aria-label="Original futuristic metallic AI guardian helmet and chest reactor">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1fbff"/><stop offset=".18" stop-color="#647f99"/><stop offset=".38" stop-color="#17283e"/><stop offset=".58" stop-color="#a9c8df"/><stop offset=".78" stop-color="#263d56"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+            <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9db9ce"/><stop offset=".3" stop-color="#1b3048"/><stop offset=".7" stop-color="#07111f"/><stop offset="1" stop-color="#6c8ca8"/></linearGradient>
+            <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#baffff"/><stop offset=".35" stop-color="#27eaff"/><stop offset="1" stop-color="#007cae"/></linearGradient>
+            <radialGradient id="chestGlow"><stop stop-color="#fff"/><stop offset=".18" stop-color="#baffff"/><stop offset=".42" stop-color="#20dfff"/><stop offset=".72" stop-color="#0879bd"/><stop offset="1" stop-color="#07182b"/></radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- shoulders and torso -->
+          <path d="M95 305 L45 337 L18 420 L66 457 L112 428 L142 500 L278 500 L308 428 L354 457 L402 420 L375 337 L325 305 L284 280 L136 280Z" fill="url(#darkMetal)" stroke="#7adfff" stroke-width="3"/>
+          <path d="M105 324 L72 359 L92 410 L129 386 L153 473 L267 473 L291 386 L328 410 L348 359 L315 324 L275 302 L145 302Z" fill="url(#metal)" stroke="#203e59" stroke-width="5"/>
+          <path d="M30 412 L74 438 L104 419 M390 412 L346 438 L316 419" fill="none" stroke="#ff304d" stroke-width="7" filter="url(#glow)"/>
+          <path d="M135 310 L170 348 L250 348 L285 310" fill="none" stroke="#b8f7ff" stroke-width="4"/>
+          <!-- neck -->
+          <path d="M157 258 L263 258 L279 326 L141 326Z" fill="url(#darkMetal)" stroke="#8ab6d0" stroke-width="3"/>
+          <!-- helmet shell -->
+          <path d="M91 155 Q95 38 210 27 Q325 38 329 155 L311 252 Q289 294 210 310 Q131 294 109 252Z" fill="url(#metal)" stroke="#c0eaff" stroke-width="4"/>
+          <path d="M105 149 Q116 57 210 47 Q304 57 315 149 L294 230 L264 264 L210 281 L156 264 L126 230Z" fill="url(#darkMetal)" stroke="#314f6b" stroke-width="5"/>
+          <path d="M145 78 L181 59 L210 65 L239 59 L275 78 L260 132 L160 132Z" fill="#091827" stroke="#829fb5" stroke-width="4"/>
+          <path d="M122 157 L174 148 L197 170 L164 192 L119 184Z" fill="#071624" stroke="#4f7894" stroke-width="3"/>
+          <path d="M298 157 L246 148 L223 170 L256 192 L301 184Z" fill="#071624" stroke="#4f7894" stroke-width="3"/>
+          <!-- eyes -->
+          <path d="M119 174 L170 160 L194 178 L159 190 L125 188Z" fill="url(#visor)" filter="url(#glow)"/>
+          <path d="M301 174 L250 160 L226 178 L261 190 L295 188Z" fill="url(#visor)" filter="url(#glow)"/>
+          <!-- face plates -->
+          <path d="M154 205 L194 192 L210 208 L226 192 L266 205 L250 252 L210 273 L170 252Z" fill="url(#metal)" stroke="#8eacc4" stroke-width="3"/>
+          <path d="M193 213 L210 224 L227 213 L222 248 L210 257 L198 248Z" fill="#081522" stroke="#5e7d95" stroke-width="3"/>
+          <path d="M112 212 L134 256 L160 272 M308 212 L286 256 L260 272" fill="none" stroke="#ff344e" stroke-width="5" filter="url(#glow)"/>
+          <!-- chest reactor -->
+          <circle cx="210" cy="388" r="61" fill="#061728" stroke="#9deeff" stroke-width="4"/>
+          <circle cx="210" cy="388" r="49" fill="none" stroke="#28dfff" stroke-width="4" stroke-dasharray="12 7"/>
+          <circle cx="210" cy="388" r="37" fill="url(#chestGlow)" stroke="#e1ffff" stroke-width="3" filter="url(#glow)"/>
+          <path d="M210 355 L218 380 L243 388 L218 396 L210 421 L202 396 L177 388 L202 380Z" fill="#eaffff" opacity=".8"/>
+          <path d="M112 302 L138 330 M308 302 L282 330" stroke="#24dfff" stroke-width="5" filter="url(#glow)"/>
+        </svg>
+        <div class="avatar-caption"><span>NEURAL AVATAR</span><b>JARVIS <em>CORE</em></b><small id="core-state">SYSTEM STANDBY</small></div>
       </div>
-      <div class="system-status"><span class="status-dot"></span> CORE STANDBY</div>
-    </header>
 
-    <nav class="navigation" aria-label="Main navigation">
-      <button class="nav-button active" data-panel="intelligence">INTELLIGENCE</button>
-      <button class="nav-button" data-panel="memory">MEMORY</button>
-      <button class="nav-button" data-panel="internet">INTERNET</button>
-      <button class="nav-button" data-panel="satellite">SATELLITE</button>
-      <button class="nav-button" data-panel="controls">CONTROLS</button>
-      <button class="nav-button" data-panel="creator">CREATOR</button>
-    </nav>
+      <aside class="side-stack right-stack">
+        <section class="hud-card creator-card">
+          <div class="card-heading">CREATOR PROFILE</div>
+          <div class="creator-initial">JL</div>
+          <strong>JAFAR MUHAMMAD LAWAL</strong>
+          <small>CREATOR / SYSTEM OWNER</small>
+          <div class="red-rule"></div><span class="micro-status">AUTHORITY: PRIMARY</span>
+        </section>
+        <section class="hud-card services-card">
+          <div class="card-heading">SERVICE LINKS</div>
+          <div class="service-row"><i class="service-dot active"></i><span>GROQ AI</span><b>READY TO LINK</b></div>
+          <div class="service-row"><i class="service-dot"></i><span>TAVILY WEB</span><b>READY TO LINK</b></div>
+          <div class="service-row"><i class="service-dot"></i><span>ELEVENLABS</span><b>READY TO LINK</b></div>
+          <small>CONNECTIONS NOT YET CONFIGURED</small>
+        </section>
+      </aside>
+    </div>
 
-    <section class="dashboard" id="intelligence" aria-labelledby="dashboard-title">
-      <div class="section-heading">
-        <p class="eyebrow">PRIMARY INTERFACE</p>
-        <h2 id="dashboard-title">Good day, Sir.</h2>
-        <p>JARVIS CORE 8.0 is standing by.</p>
+    <section class="voice-deck">
+      <div class="listening-frame">
+        <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="listening-copy"><b id="voice-headline">CORE STANDBY</b><span id="voice-status" role="status">Enable voice, then say “Look alive, JARVIS”</span></div>
+        <div class="waveform right-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-
-      <div class="reactor-panel">
-        <div class="reactor" role="img" aria-label="Animated JARVIS core visual">
-          <div class="reactor-ring ring-one"></div>
-          <div class="reactor-ring ring-two"></div>
-          <div class="reactor-ring ring-three"></div>
-          <div class="reactor-core">J</div>
-        </div>
-        <p class="reactor-label">INTELLIGENCE CORE</p>
-        <p class="reactor-state" id="core-state">FOUNDATION INITIALISED</p>
+      <div class="control-deck">
+        <div class="standby-tile"><span class="large-led"></span><b id="standby-label">STANDBY</b><small>JARVIS CORE READY</small></div>
+        <button id="mic-control" class="mic-control" type="button" aria-label="Enable or disable voice control" aria-pressed="false">
+          <span class="mic-halo halo-one"></span><span class="mic-halo halo-two"></span>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="8" width="16" height="31" rx="8"/><path d="M16 30v3a16 16 0 0 0 32 0v-3M32 49v8M23 57h18"/></svg>
+          <small>VOICE CONTROL</small>
+        </button>
+        <div class="voice-tile"><b>VOICE CONTROL</b><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small id="wake-indicator">WAKE PHRASE: LOOK ALIVE, JARVIS</small><small id="voice-mini-check">● VOICE DISABLED</small></div>
       </div>
-
-      <section class="command-panel" aria-label="Command interface">
-        <label for="command-input">COMMAND INTERFACE</label>
-        <div class="voice-controls">
-          <button id="wake-toggle" type="button" aria-pressed="false">ENABLE WAKE PHRASE</button>
-          <button id="stop-speaking" type="button" disabled>ENOUGH / STOP SPEAKING</button>
-          <span id="voice-status" role="status">VOICE DISABLED</span>
-        </div>
-        <div class="command-row">
-          <input id="command-input" type="text" placeholder="Enter a command for JARVIS..." autocomplete="off">
-          <button id="send-command" type="button">SEND</button>
-        </div>
-        <p id="response-output" role="status" aria-live="polite">Secure AI gateway is not connected yet. This interface is currently a foundation build.</p>
-      </section>
     </section>
 
-    <section class="provider-grid" aria-label="Core service providers">
-      <article class="provider-card"><span>AI REASONING</span><strong>GROQ</strong><small>Gateway not connected</small></article>
-      <article class="provider-card"><span>WEB INTELLIGENCE</span><strong>TAVILY</strong><small>Gateway not connected</small></article>
-      <article class="provider-card"><span>VOICE ENGINE</span><strong>ELEVENLABS</strong><small>Gateway not connected</small></article>
+    <section class="command-panel">
+      <div class="panel-title"><span>COMMAND INTERFACE</span><small>DIRECT INPUT / AUTHORIZED CREATOR</small></div>
+      <div class="command-row"><input id="command-input" type="text" placeholder="Speak or enter a command, Sir..." autocomplete="off"><button id="send-command" type="button">EXECUTE</button></div>
+      <div class="response-row"><span class="response-led"></span><p id="response-output" role="status" aria-live="polite">Good day, Sir. JARVIS CORE 8.0 is standing by.</p></div>
+      <div class="secondary-controls"><button id="wake-toggle" type="button" aria-pressed="false">ENABLE VOICE SYSTEM</button><button id="stop-speaking" type="button" disabled>ENOUGH / STOP SPEAKING</button><span id="voice-mini">VOICE: STANDBY</span></div>
     </section>
+  </section>
 
-    <footer class="footer">
-      <span>CREATED BY JAFAR MUHAMMAD LAWAL</span>
-      <span>31 DECEMBER 2026</span>
-    </footer>
-  </main>
-  <script src="script.js"></script>
+  <footer class="footer"><span>CREATED BY JAFAR MUHAMMAD LAWAL</span><span>PROJECT INITIALISED 31 DECEMBER 2026</span><span>JARVIS CORE 8.0 / LOCAL HUD</span></footer>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
