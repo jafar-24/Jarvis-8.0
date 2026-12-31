@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="JARVIS CORE 8.0 — Advanced Intelligence System">
+  <title>JARVIS CORE 8.0 | Advanced Intelligence System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">J</span>
+        <div>
+          <h1>JARVIS CORE <span>8.0</span></h1>
+          <p>ADVANCED INTELLIGENCE SYSTEM</p>
+        </div>
+      </div>
+      <div class="system-status"><span class="status-dot"></span> CORE STANDBY</div>
+    </header>
+
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav-button active" data-panel="intelligence">INTELLIGENCE</button>
+      <button class="nav-button" data-panel="memory">MEMORY</button>
+      <button class="nav-button" data-panel="internet">INTERNET</button>
+      <button class="nav-button" data-panel="satellite">SATELLITE</button>
+      <button class="nav-button" data-panel="controls">CONTROLS</button>
+      <button class="nav-button" data-panel="creator">CREATOR</button>
+    </nav>
+
+    <section class="dashboard" id="intelligence" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <p class="eyebrow">PRIMARY INTERFACE</p>
+        <h2 id="dashboard-title">Good day, Sir.</h2>
+        <p>JARVIS CORE 8.0 is standing by.</p>
+      </div>
+
+      <div class="reactor-panel">
+        <div class="reactor" role="img" aria-label="Animated JARVIS core visual">
+          <div class="reactor-ring ring-one"></div>
+          <div class="reactor-ring ring-two"></div>
+          <div class="reactor-ring ring-three"></div>
+          <div class="reactor-core">J</div>
+        </div>
+        <p class="reactor-label">INTELLIGENCE CORE</p>
+        <p class="reactor-state" id="core-state">FOUNDATION INITIALISED</p>
+      </div>
+
+      <section class="command-panel" aria-label="Command interface">
+        <label for="command-input">COMMAND INTERFACE</label>
+        <div class="command-row">
+          <input id="command-input" type="text" placeholder="Enter a command for JARVIS..." autocomplete="off">
+          <button id="send-command" type="button">SEND</button>
+        </div>
+        <p id="response-output" role="status" aria-live="polite">Secure AI gateway is not connected yet. This interface is currently a foundation build.</p>
+      </section>
+    </section>
+
+    <section class="provider-grid" aria-label="Core service providers">
+      <article class="provider-card"><span>AI REASONING</span><strong>GROQ</strong><small>Gateway not connected</small></article>
+      <article class="provider-card"><span>WEB INTELLIGENCE</span><strong>TAVILY</strong><small>Gateway not connected</small></article>
+      <article class="provider-card"><span>VOICE ENGINE</span><strong>ELEVENLABS</strong><small>Gateway not connected</small></article>
+    </section>
+
+    <footer class="footer">
+      <span>CREATED BY JAFAR MUHAMMAD LAWAL</span>
+      <span>31 DECEMBER 2026</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
