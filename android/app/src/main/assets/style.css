@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --void: #030811;
+  --panel: rgba(8, 23, 39, .82);
+  --line: rgba(65, 211, 255, .22);
+  --cyan: #54dcff;
+  --ice: #b9f4ff;
+  --muted: #7293a7;
+  --text: #e8f8ff;
+  --amber: #ffbf69;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--void); }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  font-family: "Rajdhani", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(0, 123, 170, .17), transparent 48%),
+    linear-gradient(rgba(18, 80, 110, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 80, 110, .07) 1px, transparent 1px),
+    #030811;
+  background-size: auto, 42px 42px, 42px 42px, auto;
+}
+button, input { font: inherit; }
+button { color: inherit; }
+.app-shell { width: min(1180px, 100%); margin: auto; padding: 22px clamp(16px, 4vw, 42px) 18px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--line); padding:8px 0 20px; }
+.brand { display:flex; align-items:center; gap:13px; }
+.brand-mark { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--cyan); color:var(--cyan); font:700 27px "Orbitron", sans-serif; transform:rotate(45deg); box-shadow:0 0 22px #26cfff2b; }
+.brand-mark::first-letter { transform:rotate(-45deg); }
+.brand h1 { margin:0; font:600 clamp(14px, 2.5vw, 19px) "Orbitron", sans-serif; letter-spacing:.09em; }
+.brand h1 span { color:var(--cyan); }
+.brand p,.eyebrow,.system-status,.nav-button,.provider-card span,.provider-card small,.reactor-label,.reactor-state,.command-panel label,.footer { letter-spacing:.14em; }
+.brand p { margin:5px 0 0; color:var(--muted); font-size:10px; }
+.system-status { color:#a5c7d5; font-size:11px; white-space:nowrap; }
+.status-dot { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 12px var(--amber); }
+.navigation { display:flex; gap:7px; overflow-x:auto; padding:16px 0; scrollbar-width:thin; }
+.nav-button { flex:0 0 auto; padding:10px 13px; border:1px solid transparent; background:transparent; color:#7899aa; font-size:10px; cursor:pointer; }
+.nav-button:hover,.nav-button.active { border-color:var(--line); color:var(--cyan); background:rgba(20,125,160,.1); }
+.dashboard { display:grid; grid-template-columns: .9fr 1.1fr; align-items:center; gap:28px; padding:clamp(20px,4vw,42px) 0 28px; }
+.section-heading { grid-column:1 / -1; text-align:center; }
+.eyebrow { color:var(--cyan); font-size:10px; }
+.section-heading h2 { margin:8px 0 4px; font:500 clamp(23px,4vw,34px) "Orbitron", sans-serif; }
+.section-heading>p:last-child { margin:0; color:var(--muted); font-size:16px; }
+.reactor-panel { min-height:310px; display:grid; align-content:center; justify-items:center; }
+.reactor { position:relative; width:min(250px,65vw); aspect-ratio:1; display:grid; place-items:center; }
+.reactor::before { content:""; position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle,#62e7ff26,transparent 68%); filter:blur(10px); }
+.reactor-ring { position:absolute; border:1px solid rgba(72,216,255,.62); border-radius:50%; box-shadow:inset 0 0 20px #16bce91a,0 0 16px #16bce91a; }
+.ring-one { inset:8%; border-style:dashed; animation:spin 22s linear infinite; }
+.ring-two { inset:19%; border-color:rgba(130,237,255,.75); border-width:2px; border-left-color:transparent; border-right-color:transparent; animation:spin 9s linear infinite reverse; }
+.ring-three { inset:30%; border-style:dotted; animation:spin 14s linear infinite; }
+.reactor-core { z-index:1; display:grid; place-items:center; width:31%; aspect-ratio:1; border:1px solid var(--ice); border-radius:50%; color:#e7fcff; font:700 clamp(30px,6vw,48px) "Orbitron",sans-serif; background:radial-gradient(circle at 35% 30%,#3caecb,#07506b 55%,#03121f); box-shadow:0 0 20px #4adfff9c,0 0 60px #1bbfe944; }
+.reactor-label { margin:14px 0 4px; color:var(--ice); font:12px "Orbitron",sans-serif; }
+.reactor-state { margin:0; color:var(--muted); font-size:10px; }
+.command-panel,.provider-card { border:1px solid var(--line); background:linear-gradient(145deg,rgba(9,30,47,.88),rgba(4,13,24,.88)); box-shadow:0 12px 35px #0005; }
+.command-panel { padding:22px; }
+.command-panel label { display:block; margin-bottom:12px; color:var(--cyan); font-size:10px; }
+.command-row { display:flex; gap:8px; }
+.command-row input { min-width:0; flex:1; padding:12px; border:1px solid #24546a; outline:none; color:var(--text); background:#020a13; }
+.command-row input:focus { border-color:var(--cyan); box-shadow:0 0 0 2px #54dcff18; }
+.command-row button { padding:0 18px; border:1px solid var(--cyan); background:#0b3446; color:var(--ice); font:600 11px "Orbitron",sans-serif; cursor:pointer; }
+#response-output { min-height:45px; margin:16px 0 0; color:#9bb9c8; font-size:14px; line-height:1.5; }
+.provider-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.provider-card { display:grid; gap:7px; padding:16px; }
+.provider-card span { color:var(--muted); font-size:9px; }
+.provider-card strong { color:var(--ice); font:500 14px "Orbitron",sans-serif; }
+.provider-card small { color:#7795a5; font-size:9px; letter-spacing:.05em; }
+.footer { display:flex; justify-content:space-between; gap:12px; margin-top:24px; padding-top:15px; border-top:1px solid var(--line); color:#668496; font-size:9px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media (max-width:700px) {
+ .app-shell { padding-top:14px; }
+ .topbar { align-items:flex-start; flex-direction:column; }
+ .dashboard { grid-template-columns:1fr; gap:12px; }
+ .reactor-panel { min-height:250px; }
+ .provider-grid { grid-template-columns:1fr; }
+ .provider-card { grid-template-columns:1fr auto; align-items:center; }
+ .provider-card small { grid-column:1 / -1; }
+ .footer { flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
