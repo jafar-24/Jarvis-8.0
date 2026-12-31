@@ -28,6 +28,7 @@
   let wakeEnabled = false;
   let isSpeaking = false;
   let lastAnswer = "";
+  let pendingVoiceAction = "";
 
   const normalise = value => String(value || "")
     .toLowerCase()
@@ -116,13 +117,15 @@
       return;
     }
     if (action === "standby") {
+      pendingVoiceAction = "standby";
       speakResponse(answer);
-      window.setTimeout(returnToStandby, 900);
+      if (!wakeEnabled) returnToStandby();
       return;
     }
     if (action === "shutdown") {
+      pendingVoiceAction = "shutdown";
       speakResponse(answer);
-      window.setTimeout(disableVoice, 1800);
+      if (!wakeEnabled) disableVoice();
       return;
     }
 
@@ -195,6 +198,13 @@
       isSpeaking = active;
       stopSpeakingButton.disabled = !active;
       coreState.textContent = active ? "SPEAKING" : "LISTENING";
+      if (!active && pendingVoiceAction === "standby") {
+        pendingVoiceAction = "";
+        returnToStandby();
+      } else if (!active && pendingVoiceAction === "shutdown") {
+        pendingVoiceAction = "";
+        disableVoice();
+      }
     },
     onVoiceError(message) {
       output.textContent = message;
