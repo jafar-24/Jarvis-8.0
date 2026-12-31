@@ -78,3 +78,9 @@ button { color: inherit; }
  .footer { flex-direction:column; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
+
+.voice-controls { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:0 0 12px; }
+.voice-controls button { min-height:38px; padding:8px 12px; border:1px solid var(--line); background:#082033; color:var(--ice); font:600 10px "Orbitron",sans-serif; letter-spacing:.06em; cursor:pointer; }
+.voice-controls button:disabled { opacity:.45; cursor:not-allowed; }
+.voice-controls button[aria-pressed="true"] { border-color:var(--cyan); background:#0b3b50; box-shadow:0 0 16px #54dcff25; }
+#voice-status { color:var(--cyan); font-size:10px; letter-spacing:.08em; }
