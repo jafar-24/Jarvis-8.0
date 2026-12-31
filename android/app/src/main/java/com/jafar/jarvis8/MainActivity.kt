@@ -76,10 +76,9 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                     speaking = false
                     runOnUiThread {
                         notifyJs("onSpeaking", "false")
-                        if (wakeEnabled && resumed && !commandMode) startRecognition()
-                        else if (wakeEnabled && resumed && commandMode) {
-                            commandMode = false
-                            notifyJs("onVoiceState", "${quote("STANDBY — SAY HEY JARVIS")}")
+                        if (wakeEnabled && resumed) {
+                            if (commandMode) notifyJs("onVoiceState", quote("LISTENING FOR YOUR COMMAND"))
+                            else notifyJs("onVoiceState", quote("STANDBY — SAY HEY JARVIS"))
                             startRecognition()
                         }
                     }
@@ -141,7 +140,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun startRecognition() {
-        if (!wakeEnabled || !resumed || speaking || recognitionRunning) return
+        if (!wakeEnabled || !resumed || recognitionRunning) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
         if (recognizer == null) {
             recognizer = SpeechRecognizer.createSpeechRecognizer(this).also { sr ->
@@ -163,7 +162,12 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                     override fun onResults(results: Bundle?) {
                         recognitionRunning = false
                         val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
-                        processRecognisedSpeech(heard)
+                        if (speaking) {
+                            if (isEnough(heard)) interruptSpeech()
+                            else handler.postDelayed({ startRecognition() }, 250)
+                        } else {
+                            processRecognisedSpeech(heard)
+                        }
                     }
                     override fun onPartialResults(partialResults: Bundle?) {
                         val heard = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
