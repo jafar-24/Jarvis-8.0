@@ -50,6 +50,11 @@
 
       <section class="command-panel" aria-label="Command interface">
         <label for="command-input">COMMAND INTERFACE</label>
+        <div class="voice-controls">
+          <button id="wake-toggle" type="button" aria-pressed="false">ENABLE WAKE PHRASE</button>
+          <button id="stop-speaking" type="button" disabled>ENOUGH / STOP SPEAKING</button>
+          <span id="voice-status" role="status">VOICE DISABLED</span>
+        </div>
         <div class="command-row">
           <input id="command-input" type="text" placeholder="Enter a command for JARVIS..." autocomplete="off">
           <button id="send-command" type="button">SEND</button>
