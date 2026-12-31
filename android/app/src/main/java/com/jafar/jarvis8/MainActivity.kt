@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private var recognizer: SpeechRecognizer? = null
     private var tts: TextToSpeech? = null
     private val handler = Handler(Looper.getMainLooper())
+
     private var wakeEnabled = false
     private var commandMode = false
     private var speaking = false
@@ -37,11 +38,27 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private var resumed = false
     private var generation = 0
 
+    private val wakePhrases = listOf(
+        "hey jarvis",
+        "wake up jarvis",
+        "look alive jarvis",
+        "jarvis are you there",
+        "jarvis online",
+        "rise and shine jarvis",
+        "good morning jarvis",
+        "are you awake jarvis",
+        "come online jarvis",
+        "jarvis i need you",
+        "wake jarvis",
+        "jarvis"
+    )
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enterImmersiveMode()
         tts = TextToSpeech(this, this)
+
         webView = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -72,23 +89,25 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                     speaking = true
                     runOnUiThread { notifyJs("onSpeaking", "true") }
                 }
+
                 override fun onDone(utteranceId: String?) {
                     speaking = false
                     runOnUiThread {
                         notifyJs("onSpeaking", "false")
                         if (wakeEnabled && resumed) {
-                            if (commandMode) notifyJs("onVoiceState", quote("LISTENING FOR YOUR COMMAND"))
-                            else notifyJs("onVoiceState", quote("STANDBY — SAY HEY JARVIS"))
+                            val state = if (commandMode) "LISTENING FOR YOUR COMMAND" else "STANDBY — SAY LOOK ALIVE, JARVIS"
+                            notifyJs("onVoiceState", quote(state))
                             startRecognition()
                         }
                     }
                 }
+
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
                     speaking = false
                     runOnUiThread {
                         notifyJs("onSpeaking", "false")
-                        if (wakeEnabled && resumed && !commandMode) startRecognition()
+                        if (wakeEnabled && resumed) startRecognition()
                     }
                 }
             })
@@ -96,7 +115,8 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     private inner class VoiceBridge {
-        @JavascriptInterface fun startWakeListener() = runOnUiThread {
+        @JavascriptInterface
+        fun startWakeListener() = runOnUiThread {
             wakeEnabled = true
             if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                 permissionPending = true
@@ -105,7 +125,9 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                 beginWakeMode()
             }
         }
-        @JavascriptInterface fun stopWakeListener() = runOnUiThread {
+
+        @JavascriptInterface
+        fun stopWakeListener() = runOnUiThread {
             wakeEnabled = false
             commandMode = false
             generation++
@@ -115,17 +137,34 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
             notifyJs("onSpeaking", "false")
             notifyJs("onVoiceState", quote("VOICE DISABLED"))
         }
-        @JavascriptInterface fun stopSpeaking() = runOnUiThread {
+
+        @JavascriptInterface
+        fun returnToStandby() = runOnUiThread {
+            if (!wakeEnabled || !resumed) return@runOnUiThread
+            commandMode = false
+            tts?.stop()
+            speaking = false
+            stopRecognition()
+            notifyJs("onSpeaking", "false")
+            notifyJs("onVoiceState", quote("STANDBY — SAY LOOK ALIVE, JARVIS"))
+            handler.postDelayed({ startRecognition() }, 300)
+        }
+
+        @JavascriptInterface
+        fun stopSpeaking() = runOnUiThread {
             tts?.stop()
             speaking = false
             notifyJs("onSpeaking", "false")
             if (wakeEnabled && resumed) {
                 commandMode = true
-                notifyJs("onVoiceState", quote("LISTENING FOR YOUR COMMAND"))
-                startRecognition()
+                notifyJs("onVoiceState", quote("INTERRUPTED — LISTENING, SIR"))
+                stopRecognition()
+                handler.postDelayed({ startRecognition() }, 250)
             }
         }
-        @JavascriptInterface fun speak(text: String) = runOnUiThread { speakText(text) }
+
+        @JavascriptInterface
+        fun speak(text: String) = runOnUiThread { speakText(text) }
     }
 
     private fun beginWakeMode() {
@@ -135,13 +174,14 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
             return
         }
         commandMode = false
-        notifyJs("onVoiceState", quote("STANDBY — SAY HEY JARVIS"))
+        notifyJs("onVoiceState", quote("STANDBY — SAY LOOK ALIVE, JARVIS"))
         startRecognition()
     }
 
     private fun startRecognition() {
         if (!wakeEnabled || !resumed || recognitionRunning) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+
         if (recognizer == null) {
             recognizer = SpeechRecognizer.createSpeechRecognizer(this).also { sr ->
                 sr.setRecognitionListener(object : RecognitionListener {
@@ -153,30 +193,35 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                     override fun onRmsChanged(rmsdB: Float) {}
                     override fun onBufferReceived(buffer: ByteArray?) {}
                     override fun onEndOfSpeech() { recognitionRunning = false }
+
                     override fun onError(error: Int) {
                         recognitionRunning = false
-                        if (wakeEnabled && resumed && !speaking) {
-                            handler.postDelayed({ startRecognition() }, 550)
+                        if (wakeEnabled && resumed) {
+                            handler.postDelayed({ startRecognition() }, 600)
                         }
                     }
+
                     override fun onResults(results: Bundle?) {
                         recognitionRunning = false
                         val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
                         if (speaking) {
-                            if (isEnough(heard)) interruptSpeech()
-                            else handler.postDelayed({ startRecognition() }, 250)
+                            if (isInterruptPhrase(heard)) interruptSpeech()
+                            else handler.postDelayed({ startRecognition() }, 300)
                         } else {
                             processRecognisedSpeech(heard)
                         }
                     }
+
                     override fun onPartialResults(partialResults: Bundle?) {
                         val heard = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
-                        if (speaking && isEnough(heard)) interruptSpeech()
+                        if (speaking && isInterruptPhrase(heard)) interruptSpeech()
                     }
+
                     override fun onEvent(eventType: Int, params: Bundle?) {}
                 })
             }
         }
+
         try {
             val intent = android.content.Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -200,13 +245,11 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
             if (wakeEnabled && resumed) handler.postDelayed({ startRecognition() }, 400)
             return
         }
-        if (speaking && isEnough(heard)) {
-            interruptSpeech()
-            return
-        }
-        val normal = heard.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9 ]"), " ").replace(Regex("\\s+"), " ").trim()
+
+        val normal = normalise(heard)
         if (!commandMode) {
-            if (normal.contains("hey jarvis") || normal.contains("wake up jarvis") || normal == "wake jarvis" || normal == "jarvis") {
+            val matchedWake = wakePhrases.any { normalise(it) == normal || normal.contains(normalise(it)) }
+            if (matchedWake) {
                 commandMode = true
                 notifyJs("onWakePhrase", "null")
                 speakText("Yes, Sir?")
@@ -219,27 +262,46 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         }
     }
 
-    private fun isEnough(text: String): Boolean {
-        val normal = text.lowercase(Locale.ROOT).replace(Regex("[^a-z ]"), " ").trim()
-        return normal == "enough" || normal.endsWith(" enough") || normal == "stop talking" || normal == "be quiet"
+    private fun normalise(value: String): String =
+        value.lowercase(Locale.ROOT)
+            .replace(Regex("[^a-z0-9 ]"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+
+    private fun isInterruptPhrase(text: String): Boolean {
+        val normal = normalise(text)
+        return normal == "enough" ||
+            normal.endsWith(" enough") ||
+            normal == "stop talking" ||
+            normal == "silence jarvis" ||
+            normal == "thats enough" ||
+            normal == "cut it out" ||
+            normal == "jarvis stop" ||
+            normal == "be quiet" ||
+            normal == "hold your response"
     }
 
     private fun interruptSpeech() {
         tts?.stop()
         speaking = false
         commandMode = true
+        stopRecognition()
         notifyJs("onSpeaking", "false")
         notifyJs("onVoiceState", quote("INTERRUPTED — LISTENING, SIR"))
-        stopRecognition()
         handler.postDelayed({ startRecognition() }, 250)
     }
 
     private fun speakText(text: String) {
         if (!speechReady || text.isBlank()) return
-        stopRecognition()
         speaking = true
         val id = "jarvis-${System.currentTimeMillis()}"
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
+
+        // Best-effort voice interruption while TTS is speaking.
+        // Some Android speech-recognition providers cannot listen during playback.
+        if (wakeEnabled && resumed) {
+            handler.postDelayed({ startRecognition() }, 350)
+        }
     }
 
     private fun stopRecognition() {
@@ -250,19 +312,29 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 
     private fun notifyJs(function: String, argument: String) {
         if (::webView.isInitialized) {
-            webView.post { webView.evaluateJavascript("window.JARVIS_NATIVE && window.JARVIS_NATIVE.$function($argument);", null) }
+            webView.post {
+                webView.evaluateJavascript(
+                    "window.JARVIS_NATIVE && window.JARVIS_NATIVE.$function($argument);",
+                    null
+                )
+            }
         }
     }
 
     private fun quote(value: String): String = org.json.JSONObject.quote(value)
 
     @Suppress("DEPRECATION")
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 8108 && permissionPending) {
             permissionPending = false
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) beginWakeMode()
-            else {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                beginWakeMode()
+            } else {
                 wakeEnabled = false
                 notifyJs("onVoiceError", quote("Microphone permission was not granted, Sir."))
                 notifyJs("onVoiceState", quote("MICROPHONE PERMISSION REQUIRED"))
@@ -273,7 +345,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     override fun onResume() {
         super.onResume()
         resumed = true
-        if (wakeEnabled && !speaking && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+        if (wakeEnabled && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             handler.postDelayed({ startRecognition() }, 350)
         }
     }
@@ -287,9 +359,12 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     @Suppress("DEPRECATION")
     private fun enterImmersiveMode() {
         window.decorView.systemUiVisibility = (
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
             )
     }
 
