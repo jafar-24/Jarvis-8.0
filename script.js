@@ -25,6 +25,11 @@
   const wakeToggle = document.getElementById("wake-toggle");
   const stopSpeakingButton = document.getElementById("stop-speaking");
   const voiceStatus = document.getElementById("voice-status");
+  const micControl = document.getElementById("mic-control");
+  const voiceHeadline = document.getElementById("voice-headline");
+  const standbyLabel = document.getElementById("standby-label");
+  const voiceMiniCheck = document.getElementById("voice-mini-check");
+  const voiceMiniLabels = document.querySelectorAll("#voice-mini");
   let wakeEnabled = false;
   let isSpeaking = false;
   let lastAnswer = "";
@@ -46,6 +51,11 @@
     if (window.AndroidVoice && wakeEnabled) window.AndroidVoice.returnToStandby();
     coreState.textContent = "STANDBY — AWAITING WAKE PHRASE";
     setVoiceState(wakeEnabled ? "STANDBY — SAY LOOK ALIVE, JARVIS" : "VOICE DISABLED");
+    if (voiceHeadline) voiceHeadline.textContent = "CORE STANDBY";
+    if (standbyLabel) standbyLabel.textContent = "STANDBY";
+    if (micControl) micControl.setAttribute("aria-pressed", "false");
+    if (voiceMiniCheck) voiceMiniCheck.textContent = "● VOICE DISABLED";
+    voiceMiniLabels.forEach(node => node.textContent = "VOICE: STANDBY");
   }
 
   function disableVoice() {
@@ -156,7 +166,7 @@
     }
   });
 
-  stopSpeakingButton.addEventListener("click", () => {
+  if (micControl) micControl.addEventListener("click", () => wakeToggle.click());\n\n  stopSpeakingButton.addEventListener("click", () => {
     if (window.AndroidVoice) window.AndroidVoice.stopSpeaking();
     isSpeaking = false;
     stopSpeakingButton.disabled = true;
@@ -179,14 +189,14 @@
   });
 
   window.JARVIS_NATIVE = {
-    onVoiceState(state) { setVoiceState(state); },
+    onVoiceState(state) {\n      setVoiceState(state);\n      if (voiceHeadline) voiceHeadline.textContent = String(state).includes("STANDBY") ? "CORE STANDBY" : String(state).includes("LISTENING") ? "LISTENING" : String(state).toUpperCase();\n      if (standbyLabel) standbyLabel.textContent = String(state).includes("STANDBY") ? "STANDBY" : "ACTIVE";\n      if (voiceMiniCheck) voiceMiniCheck.textContent = "● " + String(state).toUpperCase();\n    },
     onListening(active) {
       if (active && wakeEnabled && !isSpeaking) {
         setVoiceState("LISTENING — WAKE PHRASE OR COMMAND");
       }
     },
     onWakePhrase() {
-      coreState.textContent = "AWAKE — LISTENING";
+      coreState.textContent = "AWAKE — LISTENING";\n      if (voiceHeadline) voiceHeadline.textContent = "LISTENING";\n      if (standbyLabel) standbyLabel.textContent = "ACTIVE";
       output.textContent = "Yes, Sir?";
       setVoiceState("AWAKE — SPEAK YOUR COMMAND");
     },
@@ -197,7 +207,7 @@
     onSpeaking(active) {
       isSpeaking = active;
       stopSpeakingButton.disabled = !active;
-      coreState.textContent = active ? "SPEAKING" : "LISTENING";
+      coreState.textContent = active ? "SPEAKING" : "LISTENING";\n      if (voiceHeadline) voiceHeadline.textContent = active ? "JARVIS SPEAKING" : "LISTENING";\n      if (standbyLabel) standbyLabel.textContent = active ? "SPEAKING" : "ACTIVE";
       if (!active && pendingVoiceAction === "standby") {
         pendingVoiceAction = "";
         returnToStandby();
